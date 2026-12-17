@@ -493,6 +493,24 @@ docker compose up -d
 
 Wait about a minute and open <http://localhost:3000>.
 
+The page asks you to create an account. This first account becomes the
+**administrator**. **Save the email and password in your password manager
+now**: there is no default login and no "forgot password" email. The email
+address doesn't have to be real.
+
+> **Already created an account and forgot the login?** During the workshop,
+> the quickest fix is to start over. Inside `homelab-ai`, run:
+>
+> ```bash
+> docker compose down -v
+> docker compose up -d
+> ```
+>
+> Wait about a minute, reload the page and create a new account.
+> **Careful:** `-v` permanently deletes all Open WebUI accounts, chats and
+> uploaded documents. Your natively installed Ollama and its models are not
+> affected.
+
 > **Linux only:** Ollama on Linux listens only to programs on the same
 > computer, and a container does not count. Run `sudo systemctl edit ollama`,
 > add the two lines `[Service]` and `Environment="OLLAMA_HOST=0.0.0.0"`, save,
@@ -564,8 +582,8 @@ docker compose up -d           # …and start it
 
 ## Task 6 — Open WebUI for Everyday Use
 
-1. **Create the first account.** The first account created becomes the
-   **administrator**. Do this straight away on a new installation.
+1. **Sign in** with the account you created in Task 5. As the first account,
+   it is the **administrator**.
 2. **Chat.** Pick `llama3.2:3b` at the top and ask something. If you
    downloaded a second model, switch models in the middle of a conversation
    and ask the same question again.
